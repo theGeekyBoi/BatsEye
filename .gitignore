@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+web/node_modules/
+configs/user.yaml
+data/recordings/*
+!data/recordings/.gitkeep
+data/snapshots/
+data/eval/
+data/camera_probe/
+data/calibrations/*.yaml
+!data/calibrations/.gitkeep
+data/logs/
+data/camera_backend.json
+.ruff_cache/
+web/tsconfig.tsbuildinfo

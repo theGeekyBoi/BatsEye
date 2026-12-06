@@ -1,0 +1,30 @@
+[project]
+name = "batseye"
+version = "1.4.0"
+description = "Real-time stereo depth estimation from two webcams, with a live web dashboard"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Aaditya Sharma" }, { name = "Bryce Pollak" }]
+dependencies = [
+  "numpy>=1.26", "opencv-contrib-python>=4.8", "fastapi>=0.110", "uvicorn>=0.29",
+  "websockets>=12", "pydantic>=2.5", "pyyaml>=6", "pillow>=10", "matplotlib>=3.8",
+  "pygrabber>=0.2; sys_platform == 'win32'",
+]
+
+[project.scripts]
+batseye = "batseye.__main__:main"
+
+[tool.setuptools]
+packages = ["batseye", "batseye.calib", "batseye.capture", "batseye.stereo", "batseye.server"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["B008", "B905"]
