@@ -1,0 +1,4 @@
+# Built dashboard: generated from web/src, so leave it out of language stats and diffs
+web/dist/** linguist-generated=true
+# Windows launchers keep CRLF line endings
+*.bat text eol=crlf
