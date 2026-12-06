@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body { @apply bg-bg text-ink font-sans antialiased; font-feature-settings: "cv11", "ss01"; }
+.num { @apply font-mono; font-variant-numeric: tabular-nums; }
+::selection { background: #5b93ff55; }
+
+@layer components {
+  .panel { @apply bg-panel border border-line rounded-xl; }
+  .panel-title { @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-muted; }
+  .btn { @apply inline-flex items-center gap-1.5 h-8 px-3 whitespace-nowrap rounded-lg border border-line bg-raised text-[13px] text-ink
+         hover:border-line-strong hover:bg-[#1b2027] transition-colors disabled:opacity-40 disabled:pointer-events-none; }
+  .btn-primary { @apply bg-accent border-accent text-[#06101f] font-medium hover:bg-[#76a5ff] hover:border-[#76a5ff]; }
+  .btn-ghost { @apply bg-transparent border-transparent hover:bg-raised hover:border-line; }
+  .btn-icon { @apply w-8 px-0 justify-center; }
+  .input { @apply h-8 px-2.5 rounded-lg border border-line bg-bg text-[13px] text-ink outline-none
+           focus:border-accent/70 focus:ring-2 focus:ring-accent/20; }
+  .kbd { @apply inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded border border-line-strong
+         bg-raised text-[11px] text-muted num; }
+  .chip { @apply inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full border text-[12px]; }
+}
+
+/* thin scrollbars */
+* { scrollbar-width: thin; scrollbar-color: #2e3540 transparent; }
+
+@keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
